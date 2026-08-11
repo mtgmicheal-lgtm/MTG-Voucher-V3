@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/bg">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MTG" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/text"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WiFi Voucher Manager • RouterOS API" android:textSize="12sp" android:textColor="@color/muted"/>
+            </LinearLayout>
+            <Button android:id="@+id/settingsBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SETTINGS"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/settingsPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/panel"
+            android:layout_marginTop="14dp">
+            <EditText android:id="@+id/routerIp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Router IP" android:text="192.168.88.1"/>
+            <EditText android:id="@+id/routerPort" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="API Port" android:text="8728" android:inputType="number"/>
+            <EditText android:id="@+id/routerUser" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Router username"/>
+            <EditText android:id="@+id/routerPass" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Router password" android:inputType="textPassword"/>
+            <Button android:id="@+id/testBtn" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TEST CONNECTION + LOAD PROFILES"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ready" android:textColor="@color/muted" android:padding="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/panel">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Profile" android:textStyle="bold"/>
+            <Spinner android:id="@+id/profileSpinner" android:layout_width="match_parent" android:layout_height="48dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Number of vouchers" android:textStyle="bold" android:layout_marginTop="8dp"/>
+            <EditText android:id="@+id/countInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="10" android:inputType="number"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Username prefix" android:textStyle="bold" android:layout_marginTop="8dp"/>
+            <EditText android:id="@+id/prefixInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Std"/>
+            <Button android:id="@+id/generateBtn" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GENERATE VOUCHERS"/>
+            <Button android:id="@+id/printBtn" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PRINT / SAVE PDF"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/voucherContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="14dp"/>
+    </LinearLayout>
+</ScrollView>
